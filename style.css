@@ -1,0 +1,72 @@
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100vh;
+    overflow: hidden;
+    background: #87ceeb; /* Warna langit pagi */
+    font-family: 'Arial', sans-serif;
+}
+
+/* Background Gunung CSS */
+.mountain-bg {
+    position: absolute; bottom: 0; width: 100%; height: 100%;
+}
+.mountain {
+    position: absolute; bottom: 0; border-left: 50vw solid transparent;
+    border-right: 50vw solid transparent;
+}
+.mt-1 { border-bottom: 40vh solid #4a6741; z-index: 1; left: -10vw; }
+.mt-2 { border-bottom: 30vh solid #2d4a22; z-index: 2; right: -10vw; }
+.sun {
+    position: absolute; top: 10%; left: 10%;
+    width: 80px; height: 80px;
+    background: #ffdb58; border-radius: 50%;
+    box-shadow: 0 0 50px #fff;
+}
+
+/* Animasi Teks & Ulat */
+.sentence-box {
+    position: absolute; width: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    top: -150px; /* Mulai dari atas layar */
+}
+
+.caterpillar {
+    font-size: 2rem; position: relative; z-index: 5;
+    animation: wiggle 0.5s infinite alternate;
+}
+
+.silk-thread {
+    width: 2px; height: 100px; background: rgba(255, 255, 255, 0.6);
+}
+
+.text-bloom {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px 30px; border-radius: 50px;
+    color: #d81b60; font-weight: bold; font-size: 1.2rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: scale(0);
+}
+
+@keyframes wiggle {
+    from { transform: translateX(-5px); }
+    to { transform: translateX(5px); }
+}
+
+/* Class untuk animasi jatuh */
+.fall-animation {
+    animation: dropIn 4s forwards cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@keyframes dropIn {
+    0% { top: -200px; }
+    70% { top: 40%; transform: scale(1); }
+    100% { top: 45%; }
+}
+
+.bloom-effect {
+    animation: bloomNow 1s forwards 3s;
+}
+
+@keyframes bloomNow {
+    to { transform: scale(1.1); background: #fff0f5; }
+}
